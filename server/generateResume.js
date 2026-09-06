@@ -33,7 +33,7 @@ doc.fillColor(accentColor).fontSize(12).font("Helvetica").text("Software Enginee
 
 doc.moveDown(0.3);
 doc.fillColor(mutedColor).fontSize(9).font("Helvetica").text(
-  "Email: divya.a.0213@gmail.com   |   GitHub: github.com/Divya-038   |   LinkedIn: linkedin.com/in/divya-a-4b00aa2a7\nLocation: Kambalahalli, Gudibanda, Chikkaballapur, Karnataka",
+  "Email: divya.a.0213@gmail.com   |   Phone: +91-7483090696   |   GitHub: github.com/Divya-038\nLinkedIn: linkedin.com/in/divya-a-4b00aa2a7   |   Location: Chikkaballapur, Karnataka - 561209",
   { align: "center", lineGap: 2 }
 );
 
@@ -107,8 +107,8 @@ doc.fillColor(textColor).fontSize(9).font("Helvetica").list([
 // ---------------- ACHIEVEMENTS & ACTIVITIES ----------------
 addSectionHeader("Achievements & Leadership");
 doc.fillColor(textColor).fontSize(9).font("Helvetica").list([
-  "Participant in RLJIT Internal Hackathon — collaborated on building innovative technical solutions.",
-  "Campus Mantri at GeeksforGeeks (GFG) — actively engaged the student tech community.",
+  'Hackathon Participant: "career roadmap" — collaborated on building innovative technical solutions.',
+  "GeeksforGeeks Campus Mantri — represented GeeksforGeeks on campus by promoting technical learning initiatives, organizing coding events, and increasing student engagement.",
 ], { bulletRadius: 2, textIndent: 12, lineGap: 2 });
 
 // ---------------- LANGUAGES ----------------

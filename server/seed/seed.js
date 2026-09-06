@@ -52,7 +52,7 @@ const seedData = async (isStandalone = false) => {
     email: "divya.a.0213@gmail.com",
     github: "https://github.com/Divya-038",
     linkedin: "https://www.linkedin.com/in/divya-a-4b00aa2a7",
-    location: "Kambalahalli, Gudibanda, Chikkaballapur, Karnataka",
+    location: "Kambalahalli, Gudibanda(T), Chikkaballapur(D), Karnataka - 561209",
     stats: [
       { label: "CGPA", value: "8.97" },
       { label: "Certifications", value: "3" },
