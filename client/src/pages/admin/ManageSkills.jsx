@@ -13,7 +13,8 @@ const ManageSkills = () => (
       { name: "name", label: "Skill Name", type: "text", required: true },
       {
         name: "category",
-        label: "Category (Frontend, Backend, Database, Cloud, Programming, Other)",
+        label:
+          "Category (Languages, AI Tools, Frontend, Backend, Databases, Tools & Cloud, Core Strengths)",
         type: "text",
         required: true,
       },

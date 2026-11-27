@@ -24,8 +24,10 @@ const profileSchema = new mongoose.Schema(
     profileImage: { type: String, default: "" },
     resumeUrl: { type: String, default: "" },
     email: { type: String, default: "you@example.com" },
+    phone: { type: String, default: "" },
     github: { type: String, default: "https://github.com/yourusername" },
     linkedin: { type: String, default: "https://linkedin.com/in/yourusername" },
+    portfolioUrl: { type: String, default: "" },
     location: { type: String, default: "" },
     stats: {
       type: [statSchema],

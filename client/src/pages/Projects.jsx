@@ -3,9 +3,10 @@ import { Search } from "lucide-react";
 import api from "../services/api";
 import ProjectCard from "../components/ProjectCard";
 import { CardSkeleton, EmptyState } from "../components/Loader";
+import { DEFAULT_PROJECTS } from "../data/portfolioData";
 
 const Projects = () => {
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState(DEFAULT_PROJECTS);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [techFilter, setTechFilter] = useState("All");
@@ -14,8 +15,10 @@ const Projects = () => {
   useEffect(() => {
     api
       .get("/projects")
-      .then((res) => setProjects(res.data.data))
-      .catch((err) => console.error(err))
+      .then((res) => {
+        if (res.data?.data?.length > 0) setProjects(res.data.data);
+      })
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 

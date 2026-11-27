@@ -2,13 +2,12 @@ import { Github, ExternalLink, Star, Compass } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const ProjectCard = ({ project }) => {
-  const defaultFeatures = [
-    "Personalized travel plans based on budget, location & preferences",
-    "Intelligent recommendation algorithms for destinations & itineraries",
-    "Optimized activity scheduling for smooth travel experience",
-  ];
-
-  const features = project.features || defaultFeatures;
+  const features = project.features || [];
+  const headerTag =
+    project.categoryLabel ||
+    (project.technologies && project.technologies.length > 0
+      ? project.technologies.slice(0, 2).join(" · ")
+      : "Software Project");
 
   return (
     <div className="card group overflow-hidden flex flex-col border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-brand-500/5">
@@ -25,7 +24,7 @@ const ProjectCard = ({ project }) => {
               <Compass size={28} className="text-brand-200" />
             </div>
             <span className="text-xs uppercase tracking-widest font-semibold text-brand-200">
-              Machine Learning · AI
+              {headerTag}
             </span>
           </div>
         )}

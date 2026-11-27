@@ -22,6 +22,19 @@ import SkillCard from "../components/SkillCard";
 import TimelineItem from "../components/TimelineItem";
 import { CardSkeleton, EmptyState } from "../components/Loader";
 
+import {
+  DEFAULT_PROFILE,
+  DEFAULT_EXPERIENCE,
+  DEFAULT_PROJECTS,
+  DEFAULT_SKILLS,
+  DEFAULT_EDUCATION,
+  DEFAULT_CERTIFICATIONS,
+  ACHIEVEMENTS,
+  LANGUAGES,
+  SKILL_CATEGORY_ORDER,
+  LEGACY_SKILL_CATEGORY_MAP,
+} from "../data/portfolioData";
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: (i = 0) => ({
@@ -31,170 +44,13 @@ const fadeUp = {
   }),
 };
 
-// ── Default Authentic Data for Divya A (Ensures 100% Vercel / Offline Uptime) ────
-const DEFAULT_PROFILE = {
-  name: "Divya A",
-  role: "Software Engineer",
-  tagline:
-    "Computer Science Engineering student passionate about Software Engineering, Cloud Computing, Python, and building practical technology solutions.",
-  about: `I am a Computer Science Engineering student with a strong foundation in Python, software development, cloud technologies, databases, and problem-solving.
-
-I am deeply interested in Software Engineering and Cloud Computing, with hands-on experience building practical projects and learning modern technologies.
-
-I am seeking an internship to apply my technical skills, gain industry experience, and contribute to real-world software solutions.`,
-  profileImage: "/profile.png",
-  resumeUrl: "/resume.pdf",
-  email: "divya.a.0213@gmail.com",
-  phone: "+91-7483090696",
-  github: "https://github.com/Divya-038",
-  linkedin: "https://www.linkedin.com/in/divya-a-4b00aa2a7",
-  location: "Kambalahalli, Gudibanda(T), Chikkaballapur(D), Karnataka - 561209",
-  stats: [
-    { label: "CGPA", value: "8.97" },
-    { label: "Certifications", value: "3" },
-    { label: "Projects", value: "1+" },
-    { label: "Hackathons", value: "1" },
-  ],
-};
-
-const DEFAULT_PROJECTS = [
-  {
-    _id: "trip-planner",
-    title: "AI-Based Personalized Trip Planner",
-    description:
-      "Developed an AI-based application that generates personalized travel plans based on user preferences such as budget, location, and interests. The system uses intelligent algorithms to recommend destinations, itineraries, and activities for an optimized travel experience.",
-    technologies: ["Python", "Machine Learning", "AI", "Algorithms"],
-    features: [
-      "Personalized travel plans based on user budget, location, and interests",
-      "Intelligent recommendation algorithms for destinations & itineraries",
-      "Optimized activity scheduling for a smooth travel experience",
-    ],
-    githubUrl: "",
-    liveUrl: "",
-    featured: true,
-  },
-];
-
-const DEFAULT_SKILLS = [
-  // Programming
-  { _id: "sk-1", name: "C", category: "Programming" },
-  { _id: "sk-2", name: "Java", category: "Programming" },
-  { _id: "sk-3", name: "Python", category: "Programming" },
-  // Web Technologies
-  { _id: "sk-4", name: "HTML", category: "Web Technologies" },
-  { _id: "sk-5", name: "CSS", category: "Web Technologies" },
-  { _id: "sk-6", name: "JavaScript", category: "Web Technologies" },
-  // Databases
-  { _id: "sk-7", name: "SQL", category: "Databases" },
-  { _id: "sk-8", name: "NoSQL", category: "Databases" },
-  // Tools
-  { _id: "sk-9", name: "Excel", category: "Tools" },
-  { _id: "sk-10", name: "Git", category: "Tools" },
-  { _id: "sk-11", name: "VS Code", category: "Tools" },
-  { _id: "sk-12", name: "AWS", category: "Tools" },
-  // Interests
-  { _id: "sk-13", name: "Cloud Computing", category: "Interests" },
-  { _id: "sk-14", name: "Software Engineering", category: "Interests" },
-  { _id: "sk-15", name: "Machine Learning", category: "Interests" },
-  { _id: "sk-16", name: "Software Development", category: "Interests" },
-];
-
-const DEFAULT_EDUCATION = [
-  {
-    _id: "edu-1",
-    degree: "B.E in Computer Science and Engineering",
-    institution: "R.L Jalappa Institute of Technology",
-    startYear: "2022",
-    endYear: "2026",
-    description:
-      "Pursuing a Bachelor of Engineering in Computer Science with a strong focus on software engineering, cloud technologies, databases, and algorithms.",
-    grade: "CGPA: 8.97",
-  },
-  {
-    _id: "edu-2",
-    degree: "Science in PCMB",
-    institution: "Vidya Amruth PU College",
-    startYear: "2020",
-    endYear: "2022",
-    description: "Completed Pre-University education with Physics, Chemistry, Mathematics, and Biology.",
-    grade: "Percentage: 90.66%",
-  },
-  {
-    _id: "edu-3",
-    degree: "Secondary Education (KSEEB)",
-    institution: "Karnataka Public School",
-    startYear: "2019",
-    endYear: "2020",
-    description: "Completed secondary schooling under Karnataka State Board's (KSEEB).",
-    grade: "Percentage: 91.52%",
-  },
-];
-
-const DEFAULT_CERTIFICATIONS = [
-  {
-    _id: "cert-1",
-    name: "Introduction to Machine Learning",
-    issuer: "NPTEL Elite Certification — IIT Madras",
-    date: "January–April 2026",
-    badge: "Elite",
-    extra: "12-week course · 63% consolidated score",
-    url: "",
-  },
-  {
-    _id: "cert-2",
-    name: "Google Associate Cloud Engineer",
-    issuer: "Google",
-    date: "",
-    badge: "Google Cloud",
-    extra: "Cloud infrastructure, deployments, and security fundamentals",
-    url: "",
-  },
-  {
-    _id: "cert-3",
-    name: "Microsoft Azure Fundamentals",
-    issuer: "Microsoft",
-    date: "",
-    badge: "Microsoft",
-    extra: "Core Azure services, cloud concepts, security, and governance",
-    url: "",
-  },
-];
-
-const ACHIEVEMENTS = [
-  {
-    id: "hackathon",
-    icon: "🏆",
-    title: 'Hackathon Participant: "career roadmap"',
-    subtitle: "Internal Hackathon",
-    description:
-      'Participated in the "career roadmap" hackathon, collaborating on practical solutions and applying modern software development practices.',
-  },
-  {
-    id: "gfg",
-    icon: "🌟",
-    title: "GeeksforGeeks Campus Mantri",
-    subtitle: "GeeksforGeeks Campus Ambassador",
-    description:
-      "Represented GeeksforGeeks on campus by promoting technical learning initiatives, organizing coding events, and increasing student engagement with the platform.",
-  },
-];
-
-const LANGUAGES = [
-  { name: "English", flag: "🇬🇧", level: "Professional Working Proficiency" },
-  { name: "Kannada", flag: "🇮🇳", level: "Native / Bilingual" },
-  { name: "Telugu", flag: "🇮🇳", level: "Conversational" },
-];
-
-const skillCategoryOrder = ["Programming", "Web Technologies", "Databases", "Tools", "Interests"];
-// ──────────────────────────────────────────────────────────────────────────
-
 const Home = () => {
   const [profile, setProfile] = useState(DEFAULT_PROFILE);
+  const [experience, setExperience] = useState(DEFAULT_EXPERIENCE);
   const [projects, setProjects] = useState(DEFAULT_PROJECTS);
   const [skills, setSkills] = useState(DEFAULT_SKILLS);
   const [education, setEducation] = useState(DEFAULT_EDUCATION);
   const [certifications, setCertifications] = useState(DEFAULT_CERTIFICATIONS);
-  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
@@ -202,8 +58,9 @@ const Home = () => {
   useEffect(() => {
     const loadAll = async () => {
       try {
-        const [p, proj, sk, edu, cert] = await Promise.all([
+        const [p, exp, proj, sk, edu, cert] = await Promise.all([
           api.get("/profile").catch(() => null),
+          api.get("/experience").catch(() => null),
           api.get("/projects").catch(() => null),
           api.get("/skills").catch(() => null),
           api.get("/education").catch(() => null),
@@ -211,12 +68,12 @@ const Home = () => {
         ]);
 
         if (p?.data?.data) setProfile(p.data.data);
+        if (exp?.data?.data && exp.data.data.length > 0) setExperience(exp.data.data);
         if (proj?.data?.data && proj.data.data.length > 0) setProjects(proj.data.data);
         if (sk?.data?.data && sk.data.data.length > 0) setSkills(sk.data.data);
         if (edu?.data?.data && edu.data.data.length > 0) setEducation(edu.data.data);
         if (cert?.data?.data && cert.data.data.length > 0) setCertifications(cert.data.data);
       } catch (err) {
-        // Keeps DEFAULT state seamlessly
         console.warn("Using offline portfolio state:", err.message);
       }
     };
@@ -247,18 +104,10 @@ const Home = () => {
     }
   };
 
-  const groupedSkills = skillCategoryOrder
-    .map((cat) => ({
-      category: cat,
-      items: skills.filter(
-        (s) =>
-          s.category === cat ||
-          (cat === "Web Technologies" && s.category === "Frontend") ||
-          (cat === "Databases" && s.category === "Database") ||
-          (cat === "Tools" && s.category === "Cloud")
-      ),
-    }))
-    .filter((g) => g.items.length > 0);
+  const groupedSkills = SKILL_CATEGORY_ORDER.map((cat) => ({
+    category: cat,
+    items: skills.filter((s) => (LEGACY_SKILL_CATEGORY_MAP[s.category] || s.category) === cat),
+  })).filter((g) => g.items.length > 0);
 
   return (
     <div className="space-y-24 sm:space-y-32">
@@ -275,7 +124,7 @@ const Home = () => {
           <motion.div initial="hidden" animate="visible" variants={fadeUp}>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/50 border border-brand-200/60 dark:border-brand-800/60 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-6">
               <Sparkles size={14} className="text-brand-500" />
-              <span>Available for Software Engineering Internships</span>
+              <span>Open to Software Java &amp; Full-Stack Opportunities</span>
             </div>
 
             <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight mb-3">
@@ -283,12 +132,11 @@ const Home = () => {
             </h1>
 
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-700 dark:text-slate-200 mb-5">
-              {profile?.role || "Software Engineer"}
+              {profile?.role || DEFAULT_PROFILE.role}
             </h2>
 
             <p className="text-slate-600 dark:text-slate-400 max-w-xl mb-8 leading-relaxed text-base sm:text-lg">
-              {profile?.tagline ||
-                "Computer Science Engineering student passionate about Software Engineering, Cloud Computing, Python, and building practical technology solutions."}
+              {profile?.tagline || DEFAULT_PROFILE.tagline}
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 mb-8">
@@ -451,7 +299,40 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ============ 4. PROJECTS ============ */}
+      {/* ============ 4. EXPERIENCE ============ */}
+      {experience.length > 0 && (
+        <section id="experience" className="section scroll-mt-20">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+          >
+            <h2 className="section-title">Experience</h2>
+            <p className="section-subtitle">Hands-on industry and cloud engineering experience.</p>
+          </motion.div>
+
+          <div className="max-w-3xl">
+            {experience.map((item, index) => (
+              <TimelineItem
+                key={item._id || item.jobTitle}
+                title={item.jobTitle}
+                subtitle={item.company}
+                period={
+                  item.startDate
+                    ? `${item.startDate}${item.endDate ? ` – ${item.endDate}` : " – Present"}`
+                    : item.endDate || ""
+                }
+                description={item.description}
+                tags={item.technologies}
+                isLast={index === experience.length - 1}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ============ 5. PROJECTS ============ */}
       <section id="projects" className="section scroll-mt-20">
         <motion.div
           initial="hidden"
@@ -460,17 +341,17 @@ const Home = () => {
           variants={fadeUp}
         >
           <h2 className="section-title">Featured Projects</h2>
-          <p className="section-subtitle">Practical applications and software engineering solutions.</p>
+          <p className="section-subtitle">Practical AI/ML, cloud, and full-stack software engineering solutions.</p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
+        <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl">
           {projects.map((project) => (
             <ProjectCard key={project._id || project.title} project={project} />
           ))}
         </div>
       </section>
 
-      {/* ============ 5. EDUCATION ============ */}
+      {/* ============ 6. EDUCATION ============ */}
       <section id="education" className="section scroll-mt-20">
         <motion.div
           initial="hidden"
@@ -488,7 +369,11 @@ const Home = () => {
               key={item._id || item.degree}
               title={item.degree}
               subtitle={item.institution}
-              period={`${item.startYear} – ${item.endYear || "Present"}`}
+              period={
+                item.startYear
+                  ? `${item.startYear} – ${item.endYear || "Present"}`
+                  : item.endYear || ""
+              }
               description={item.description}
               grade={item.grade}
               isLast={index === education.length - 1}
@@ -497,7 +382,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ============ 6. CERTIFICATIONS ============ */}
+      {/* ============ 7. CERTIFICATIONS ============ */}
       <section id="certifications" className="section scroll-mt-20">
         <motion.div
           initial="hidden"
@@ -509,7 +394,7 @@ const Home = () => {
           <p className="section-subtitle">Professional credentials and specialized technical training.</p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl">
           {certifications.map((cert, i) => (
             <motion.div
               key={cert._id || cert.name}
@@ -532,9 +417,9 @@ const Home = () => {
                 {cert.date && (
                   <p className="text-xs text-slate-400 mb-2 font-medium">{cert.date}</p>
                 )}
-                {cert.extra && (
+                {(cert.extra || cert.credentialId) && (
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-auto pt-2 border-t border-slate-100 dark:border-slate-800/80">
-                    {cert.extra}
+                    {cert.extra || cert.credentialId}
                   </p>
                 )}
                 {cert.badge && (
@@ -558,7 +443,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ============ 7. ACHIEVEMENTS & ACTIVITIES ============ */}
+      {/* ============ 8. ACHIEVEMENTS & ACTIVITIES ============ */}
       <section id="achievements" className="section scroll-mt-20">
         <motion.div
           initial="hidden"
@@ -566,11 +451,11 @@ const Home = () => {
           viewport={{ once: true, amount: 0.3 }}
           variants={fadeUp}
         >
-          <h2 className="section-title">Achievements & Activities</h2>
-          <p className="section-subtitle">Milestones, hackathon participations, and campus leadership.</p>
+          <h2 className="section-title">Achievements</h2>
+          <p className="section-subtitle">Campus leadership and community involvement.</p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
           {ACHIEVEMENTS.map((item, i) => (
             <motion.div
               key={item.id}
@@ -720,6 +605,24 @@ const Home = () => {
               </div>
             </div>
 
+            {/* Portfolio */}
+            <div className="card p-4 flex items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950/50 flex items-center justify-center shrink-0">
+                <Globe size={18} className="text-brand-600" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Portfolio</p>
+                <a
+                  href={profile?.portfolioUrl || DEFAULT_PROFILE.portfolioUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm font-semibold hover:text-brand-600 transition-colors truncate block"
+                >
+                  {(profile?.portfolioUrl || DEFAULT_PROFILE.portfolioUrl).replace(/^https?:\/\//, "")}
+                </a>
+              </div>
+            </div>
+
             {/* Location */}
             <div className="card p-4 flex items-center gap-4">
               <div className="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950/50 flex items-center justify-center shrink-0">
@@ -728,7 +631,7 @@ const Home = () => {
               <div>
                 <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Location</p>
                 <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                  {profile?.location || "Kambalahalli, Gudibanda(T), Chikkaballapur(D), Karnataka - 561209"}
+                  {profile?.location || DEFAULT_PROFILE.location}
                 </p>
               </div>
             </div>

@@ -2,15 +2,19 @@ import { useEffect, useState } from "react";
 import { Download, FileText } from "lucide-react";
 import api from "../services/api";
 import { FullPageLoader } from "../components/Loader";
+import { DEFAULT_PROFILE } from "../data/portfolioData";
 
 const Resume = () => {
-  const [profile, setProfile] = useState(null);
+  const [profile, setProfile] = useState(DEFAULT_PROFILE);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     api
       .get("/profile")
-      .then((res) => setProfile(res.data.data))
+      .then((res) => {
+        if (res.data?.data) setProfile(res.data.data);
+      })
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 

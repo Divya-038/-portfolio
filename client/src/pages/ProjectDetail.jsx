@@ -3,18 +3,25 @@ import { useParams, Link } from "react-router-dom";
 import { Github, ExternalLink, ArrowLeft } from "lucide-react";
 import api from "../services/api";
 import { FullPageLoader } from "../components/Loader";
+import { DEFAULT_PROJECTS } from "../data/portfolioData";
 
 const ProjectDetail = () => {
   const { id } = useParams();
-  const [project, setProject] = useState(null);
+  const [project, setProject] = useState(() => DEFAULT_PROJECTS.find((p) => p._id === id) || null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     api
       .get(`/projects/${id}`)
-      .then((res) => setProject(res.data.data))
-      .catch(() => setError(true))
+      .then((res) => {
+        if (res.data?.data) setProject(res.data.data);
+      })
+      .catch(() => {
+        const fallback = DEFAULT_PROJECTS.find((p) => p._id === id);
+        if (fallback) setProject(fallback);
+        else setError(true);
+      })
       .finally(() => setLoading(false));
   }, [id]);
 
@@ -63,6 +70,22 @@ const ProjectDetail = () => {
       <p className="text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line mb-8">
         {project.description}
       </p>
+
+      {project.features && project.features.length > 0 && (
+        <div className="mb-8 card p-5">
+          <h2 className="font-display font-semibold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            Key Highlights
+          </h2>
+          <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            {project.features.map((feat, idx) => (
+              <li key={idx} className="flex items-start gap-2">
+                <span className="text-brand-500 font-bold shrink-0">✓</span>
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-4">
         {project.githubUrl && (

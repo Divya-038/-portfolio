@@ -16,9 +16,9 @@ const ManageExperience = () => (
     ]}
     fields={[
       { name: "jobTitle", label: "Job Title", type: "text", required: true },
-      { name: "company", label: "Company", type: "text", required: true },
-      { name: "startDate", label: "Start Date", type: "text", required: true },
-      { name: "endDate", label: "End Date", type: "text", required: true },
+      { name: "company", label: "Company", type: "text" },
+      { name: "startDate", label: "Start Date", type: "text" },
+      { name: "endDate", label: "End Date", type: "text" },
       { name: "description", label: "Description", type: "textarea" },
       {
         name: "technologies",
